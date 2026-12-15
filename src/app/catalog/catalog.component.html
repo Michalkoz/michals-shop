@@ -1,8 +1,9 @@
 <ul>
-  <li>
-    <bot-product-details/>
-  </li>
-  <li>
-    <bot-product-details/>
-  </li>
+  @for (product of products(); track product.id) {
+    <li>
+      <product-details [product] = "product"/>
+
+    </li>
+  }
+
 </ul>

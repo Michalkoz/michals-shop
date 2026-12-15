@@ -1,26 +1,14 @@
-import { Component } from '@angular/core';
+import {Component, input} from '@angular/core';
 import {IProduct} from '../product.model';
 import {CurrencyPipe} from '@angular/common';
 
 @Component({
-  selector: 'bot-product-details',
+  selector: 'product-details',
   imports: [CurrencyPipe],
   templateUrl: './product-details.component.html',
   styleUrl: './product-details.component.css'
 })
 export class ProductDetailsComponent {
-    product : IProduct;
 
-    constructor() {
-      this.product = {
-        id: 2,
-        description: 'A friendly robot head with two eyes and smile -- great ' +
-          'for domestic use.',
-        name: 'Friendly Bot',
-        imageName: 'head-friendly.png',
-        category: 'Heads',
-        price: 945.0,
-        discount: 0.2
-      }
-    }
+  product = input.required<IProduct>();
 }
