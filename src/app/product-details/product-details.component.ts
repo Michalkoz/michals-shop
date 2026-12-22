@@ -12,6 +12,7 @@ import {CartService} from '../cart/cart-service';
 export class ProductDetailsComponent {
 
   cartService = inject(CartService)
+
   product = input.required<IProduct>();
 
   protected addToCart1(product7: IProduct ) {

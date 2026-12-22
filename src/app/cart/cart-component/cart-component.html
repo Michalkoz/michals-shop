@@ -1,0 +1,18 @@
+<header>Koszyk</header>
+
+<div class="container ">
+  <section>
+    <p> Produkty</p>
+    @for (product of cart(); track product.id) {
+      <ul>
+        {{ product.name }}
+        {{ product.price }}
+
+      </ul>
+    }
+  </section>
+  <section>
+    <p> Podsumowanie</p>
+  </section>
+</div>
+
