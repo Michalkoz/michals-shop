@@ -7,6 +7,6 @@
   </div>
   <div class="price">
     <p> {{ product().price  | currency}}</p>
-    <button class="cta">Buy</button>
+    <button class="cta" (click)="addToCart1(product())" >Add to Cart</button>
   </div>
 </div>

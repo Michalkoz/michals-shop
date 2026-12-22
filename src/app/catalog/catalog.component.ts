@@ -1,16 +1,21 @@
-import {Component, signal} from '@angular/core';
+import {Component, inject, signal} from '@angular/core';
 import {ProductDetailsComponent} from '../product-details/product-details.component';
 import {IProduct} from '../product.model';
+import {CartService} from '../cart/cart-service';
+import {JsonPipe} from '@angular/common';
 
 @Component({
   selector: 'bot-catalog',
   imports: [
-    ProductDetailsComponent
+    ProductDetailsComponent,
+    JsonPipe
   ],
   templateUrl: './catalog.component.html',
   styleUrl: './catalog.component.css'
 })
 export class CatalogComponent {
+
+  cartService = inject(CartService)
 
   // signal - kontener na dane typu IProudct lista,
 
@@ -36,4 +41,8 @@ products = signal<IProduct[]>([
     discount: 0.2
   }
   ])
+
+  // get cart() { return this.cartService.cart()}
+   cart = this.cartService.cart
 }
+

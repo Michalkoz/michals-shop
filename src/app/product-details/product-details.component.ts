@@ -1,6 +1,7 @@
-import {Component, input} from '@angular/core';
+import {Component, inject, input, InputSignal} from '@angular/core';
 import {IProduct} from '../product.model';
 import {CurrencyPipe} from '@angular/common';
+import {CartService} from '../cart/cart-service';
 
 @Component({
   selector: 'product-details',
@@ -10,5 +11,10 @@ import {CurrencyPipe} from '@angular/common';
 })
 export class ProductDetailsComponent {
 
+  cartService = inject(CartService)
   product = input.required<IProduct>();
+
+  protected addToCart1(product7: IProduct ) {
+    this.cartService.addToCart(product7)
+  }
 }
